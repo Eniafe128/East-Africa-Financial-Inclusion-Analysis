@@ -1,240 +1,137 @@
-Socio-Economic Drivers of Financial Inclusion in East Africa
+# East Africa Financial Inclusion Analysis
 
-Exploratory Data Analysis Using Python
+An exploratory data analysis of formal financial account ownership across East Africa, examining how geography, technology access, and demographic and socioeconomic factors relate to access to banking services.
 
-"Python" (https://img.shields.io/badge/Python-3.x-blue?logo=python)
-"Pandas" (https://img.shields.io/badge/Pandas-Data_Analysis-150458?logo=pandas)
-"NumPy" (https://img.shields.io/badge/NumPy-Scientific_Computing-013243?logo=numpy)
-"Matplotlib" (https://img.shields.io/badge/Matplotlib-Data_Visualization-11557c)
-"Jupyter" (https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
-"Project" (https://img.shields.io/badge/Project-Exploratory_Data_Analysis-success)
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange)
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
-1. Project Overview
+---
 
-Financial inclusion plays a significant role in economic development by providing individuals and households with access to essential financial services.
+## Table of Contents
 
-However, access to formal banking services varies across geographical locations and socio-economic groups.
+- [Project Overview](#project-overview)
+- [Business Problem](#business-problem)
+- [Objective](#objective)
+- [Key Business Questions](#key-business-questions)
+- [Dataset](#dataset)
+- [Methodology](#methodology)
+- [Key Findings](#key-findings)
+- [Tools and Technologies](#tools-and-technologies)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
+- [Recommendations](#recommendations)
+- [Author](#author)
 
-This project investigates the socio-economic drivers of financial inclusion in East Africa, using Python to explore patterns in bank-account ownership across Kenya, Rwanda, Tanzania, and Uganda.
+---
 
-The analysis focuses on understanding how education, employment, geographical location, and cellphone access relate to financial inclusion.
+## Project Overview
 
-Through data cleaning, exploratory data analysis (EDA), statistical summaries, and visualisations, the project seeks to uncover patterns that can support informed decision-making and financial inclusion initiatives.
+Financial inclusion is a driver of economic development, giving individuals access to savings, payments, credit, and formal banking. Despite growth in financial technology and banking services across Africa, a large share of the population still lacks access to formal financial services.
 
-2. Project Objectives
+This project analyses survey data from East Africa to identify the demographic, socioeconomic, and geographic factors associated with owning a formal bank account.
 
-The primary objective is to investigate how socio-economic characteristics influence observed patterns of formal financial inclusion in East Africa.
+## Business Problem
 
-Specific objectives include:
+Financial institutions and policymakers need reliable evidence to understand what drives financial exclusion. Without it, underserved populations are hard to identify, barriers to access remain unclear, and inclusion strategies risk being poorly targeted.
 
-- Examine bank-account ownership across the four selected countries.
-- Identify education levels associated with higher bank-account ownership.
-- Investigate differences in financial inclusion between urban and rural populations.
-- Analyse bank-account ownership across different employment categories.
-- Explore the relationship between cellphone access and financial inclusion.
-- Examine how education and geographical location interact with bank-account ownership.
-- Generate meaningful insights that can support financial inclusion strategies.
+## Objective
 
-3. Key Research Questions
+To analyse financial inclusion patterns across East Africa, identify the factors associated with formal account ownership, and generate actionable insights that support financial institutions and policymakers in improving access to financial services.
 
-This project seeks to answer the following questions:
+## Key Business Questions
 
-1. Which education levels have the highest bank-account ownership rates?
-2. Which employment categories demonstrate higher levels of financial inclusion?
-3. How does bank-account ownership differ across Kenya, Rwanda, Tanzania, and Uganda?
-4. Is there a difference in financial inclusion between urban and rural respondents?
-5. How does cellphone access relate to bank-account ownership?
-6. What patterns emerge when education levels are examined alongside geographical location?
+1. What percentage of individuals have access to formal financial accounts?
+2. Which countries have the highest and lowest financial inclusion rates?
+3. Do rural residents have lower account ownership than urban residents, and how does cellphone access relate to ownership?
+4. Is there a relationship between gender and account ownership?
+5. How do education level and job type affect financial inclusion?
+6. How does age influence access to formal financial services?
+7. Which demographic groups are the most financially excluded?
 
-4. Dataset Description
+## Dataset
 
-The analysis uses the following dataset:
+| Attribute | Detail |
+|---|---|
+| Source | East Africa Financial Inclusion Survey |
+| File | `East_Africa_Financial_Inclusion_Survey.csv` |
+| Records | 23,524 respondents |
+| Features | 13 columns |
+| Target variable | `bank_account` (Yes / No) |
 
-Dataset: "East_Africa_Financial_Inclusion_Survey.csv"
+**Fields analysed include:** `country`, `location_type`, `cellphone_access`, `education_level`, `job_type`, `gender_of_respondent`, and `age_of_respondent`.
 
-Geographical Coverage:
+## Methodology
 
-- Kenya
-- Rwanda
-- Tanzania
-- Uganda
+1. **Data loading and inspection**: shape, data types, summary statistics, missing values, and duplicate checks.
+2. **Exploratory data analysis**: percentage-based breakdowns of account ownership by:
+   - Overall access
+   - Country
+   - Location type (rural vs. urban)
+   - Cellphone access
+   - Education level
+   - Job type
+   - Gender
+   - Age group (Youth 16–25, Young Adult 26–35, Adult 36–50, Senior 51+)
+3. **Visualisation**: bar charts built with Matplotlib to communicate each comparison, with account ownership rates plotted on a common 0–100% scale.
 
-Survey Period: 2016–2018
+## Key Findings
 
-The dataset contains demographic and socio-economic information about respondents, including:
+- **Only 14.08% of respondents own a formal bank account**, while **85.92% do not**, indicating a substantial financial inclusion gap across the surveyed population.
 
-Variable| Description
-"country"| Country of the respondent
-"year"| Survey year
-"uniqueid"| Unique respondent identifier
-"age_of_respondent"| Age of the respondent
-"household_size"| Number of individuals in the household
-"bank_account"| Whether the respondent owns a bank account
-"location_type"| Urban or rural location
-"cellphone_access"| Whether the respondent has cellphone access
-"education_level"| Educational attainment
-"job_type"| Employment category
+> Detailed breakdowns by country, location, education, employment, gender, and age are produced and charted in the notebook. Add the headline figures from your outputs here (for example, the highest and lowest country rates and the most excluded demographic groups).
 
-The target variable for measuring formal financial inclusion is "bank_account".
+## Tools and Technologies
 
-5. Tools and Technologies
+- **Python**
+- **Pandas** and **NumPy** for data manipulation
+- **Matplotlib** and **Seaborn** for visualisation
+- **Jupyter Notebook** as the analysis environment
 
-The project was implemented using Python and the following libraries:
+## Repository Structure
 
-Tool/Library| Application
-Python| Data analysis and programming
-Pandas| Data manipulation and analysis
-NumPy| Numerical operations
-Matplotlib| Data visualisation
-Jupyter Notebook| Interactive analysis and documentation
-
-6. Project Methodology
-
-The project follows a structured Exploratory Data Analysis (EDA) workflow.
-
-Step 1: Data Loading and Understanding
-
-- Import the required Python libraries.
-- Load the dataset using Pandas.
-- Examine the first few records, columns, data types, and survey coverage.
-
-Step 2: Data Quality Assessment
-
-- Generate descriptive statistics.
-- Identify missing values.
-- Check for duplicate records.
-- Examine numerical ranges and potential outliers.
-
-Step 3: Data Cleaning and Preparation
-
-- Standardise text values.
-- Handle blank strings and missing values.
-- Remove exact duplicate records.
-- Check logical ranges for age, household size, and survey year.
-- Convert bank-account ownership into a binary variable (Yes = 1, No = 0).
-
-Step 4: Exploratory Data Analysis
-Investigate financial inclusion across:
-
-- Countries
-- Urban and rural locations
-- Education levels
-- Employment categories
-- Cellphone access
-
-Step 5: Data Visualisation
-Use charts and graphical representations to communicate patterns and differences in bank-account ownership.
-
-Step 6: Validation
-
-- Reconcile grouped respondent counts.
-- Independently recalculate overall ownership rates.
-- Validate consistency between the grouped results and overall figures.
-
-Step 7: Interpretation and Recommendations
-Interpret the findings, identify potential financial inclusion gaps, and develop practical recommendations.
-
-7. Expected Analytical Outputs
-
-The notebook generates:
-
-- Bank-account ownership rates by country.
-- Urban versus rural financial inclusion comparisons.
-- Financial inclusion by education level.
-- Bank-account ownership by employment category.
-- Financial inclusion comparisons based on cellphone access.
-- Education and location demographic heatmap.
-- Cross-tabulations and descriptive statistics.
-- Automated summaries of the highest and lowest observed ownership rates.
-
-8. Key Insights and Business Relevance
-
-The analysis provides a foundation for understanding financial inclusion gaps across different socio-economic groups.
-
-The findings can help:
-
-- Financial institutions identify underserved population groups.
-- Policymakers understand differences in access to formal banking.
-- Financial service providers develop more inclusive banking strategies.
-- Researchers investigate socio-economic barriers to financial inclusion.
-- Development organisations identify areas requiring further intervention.
-
-Note: Specific numerical findings are generated when the notebook is executed with the dataset. They should be interpreted alongside respondent counts and the survey's limitations.
-
-9. Project Structure
-
-East-Africa-Financial-Inclusion/
-│
-├── East_Africa_Financial_Inclusion_Analysis.ipynb
-│
-├── East_Africa_Financial_Inclusion_Survey.csv
-│
-├── East_Africa_Financial_Inclusion_Cleaned.csv
-│
-├── East_Africa_Financial_Inclusion_Summary.xlsx
-│
+```
+.
+├── East_Africa_Financial_Inclusion_Analysis.ipynb   # Main analysis notebook
+├── East_Africa_Financial_Inclusion_Survey.csv       # Dataset (add if licensing permits)
 └── README.md
+```
 
-The cleaned CSV and Excel summary workbook are generated when the relevant export cell in the notebook is executed.
+## Getting Started
 
-10. How to Run This Project
+**1. Clone the repository**
 
-To reproduce the analysis locally:
+```bash
+git clone https://github.com/<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+```
 
-1. Clone the repository
+**2. Install dependencies**
 
-git clone https://github.com/your-username/your-repository-name.git
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
+```
 
-2. Navigate into the project directory
+**3. Launch the notebook**
 
-cd East-Africa-Financial-Inclusion
+```bash
+jupyter notebook East_Africa_Financial_Inclusion_Analysis.ipynb
+```
 
-3. Install the required libraries
+Ensure the dataset CSV is in the same directory as the notebook before running.
 
-pip install pandas numpy matplotlib jupyter
+## Recommendations
 
-4. Ensure the dataset is available
+The analysis supports the following directions for institutions and policymakers:
 
-Place "East_Africa_Financial_Inclusion_Survey.csv" in the same directory as the notebook.
+- Investigate the barriers that keep most respondents outside the formal banking system.
+- Target outreach at the demographic and geographic groups shown to have the lowest account ownership.
+- Use cellphone access, where it is associated with higher ownership, as a channel for delivering financial services.
 
-5. Launch Jupyter Notebook
+## Author
 
-jupyter notebook
-
-6. Open and execute
-
-Open "East_Africa_Financial_Inclusion_Analysis.ipynb" and run the notebook cells sequentially.
-
-11. Limitations
-
-The following limitations should be considered when interpreting the results:
-
-- Time coverage: The dataset covers 2016–2018 and should not be interpreted as representing current financial inclusion rates.
-- Causality: The analysis identifies associations rather than proving causal relationships.
-- Survey representation: The findings depend on the survey's sampling design. Survey weights were not applied.
-- Sample sizes: Smaller respondent groups may produce less stable ownership rates.
-- Measurement scope: Bank-account ownership is used as the measure of formal financial inclusion; it does not capture every dimension of financial access, such as credit, insurance, savings, or mobile money.
-
-12. Conclusion
-
-This project demonstrates how Python-based exploratory data analysis can be used to investigate socio-economic patterns in financial inclusion.
-
-By examining differences across countries, education levels, employment categories, geographical locations, and cellphone access, the analysis provides a structured approach to understanding disparities in bank-account ownership.
-
-The project also highlights the importance of data quality, appropriate visualisation, analytical validation, and responsible interpretation when using data to support real-world decisions.
-
----
-
-Project Contributors
-
-Project Team: Aminu Ismaila Ainoko & Ayomide Eniafe Emmanuel
-
+**IEniafe Ayomide Emmanuel and smaila Ainoko Aminu**
 Learning Programme: SmartBizCrux Technologies
-
 Coach: Timothy Amaefule
-
 Project Category: Data Analytics | Exploratory Data Analysis | Financial Inclusion
-
----
-
-Developed using Python, Pandas, NumPy, Matplotlib, and Jupyter Notebook.
